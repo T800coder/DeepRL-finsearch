@@ -1,0 +1,367 @@
+{
+  "probe_version": "2.0.0.dev0",
+  "run_at_utc": "2026-12-03T07:39:20+00:00",
+  "python": "3.14.6",
+  "platform": "Darwin 27.3.0 arm64",
+  "checks": [
+    {
+      "ok": true,
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "sklearn": "1.9.1",
+        "statsmodels": "0.15.0",
+        "torch": "2.15.0",
+        "gymnasium": "1.4.0",
+        "stable_baselines3": "2.9.2",
+        "yfinance": "1.8.0",
+        "requests": "2.34.2",
+        "openpyxl": "3.1.5",
+        "lxml": "6.2.1",
+        "pydantic": "2.14.4",
+        "typer": "0.29.3",
+        "pytest": "9.2.0",
+        "ruff": "installed",
+        "mypy": "installed",
+        "lightgbm": null
+      },
+      "smoke": {
+        "gymnasium_cartpole": {
+          "ok": true,
+          "obs_shape": [
+            4
+          ],
+          "next_shape": [
+            4
+          ],
+          "reward": 1.0,
+          "terminated": false,
+          "truncated": false
+        },
+        "torch": {
+          "ok": true,
+          "grad_norm": 1.1152435556620524
+        },
+        "stable_baselines3_dqn": {
+          "ok": true,
+          "class": "DQN"
+        },
+        "sklearn_models": {
+          "ok": true,
+          "lr_proba_shape": [
+            4,
+            2
+          ],
+          "histgb_proba_shape": [
+            4,
+            2
+          ]
+        },
+        "lightgbm": {
+          "ok": false,
+          "error": "OSError: dlopen(/Users/ishitvayadav/CODE/finsearch-drl-v2/.venv/lib/python3.14/site-packages/lightgbm/lib/lib_lightgbm.dylib, 0x0006): Library not loaded: @rpath/libomp.dylib\n  Referenced from: <59CCDAC2-EBAE-32F7-ADF4-469B834532C9> /Users/ishitvayadav/CODE/finsearch-drl-v2/.venv/lib/python3.14/site-packages/lightgbm/lib/lib_lightgbm.dylib\n  Reason: tried: '/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/opt/local/lib/libomp/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/local/lib/libomp/libomp.dylib' (no such file), '/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/opt/libomp/lib/libomp.dylib' (no such file), '/opt/local/lib/libomp/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/local/lib/libomp/libomp.dylib' (no such file), '/opt/homebrew/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/libomp.dylib' (no such file), '/opt/homebrew/lib/libomp.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/libomp.dylib' (no such file)"
+        },
+        "statsmodels_arima": {
+          "ok": true,
+          "forecast_1": 0.00155523
+        }
+      },
+      "check": "libraries",
+      "seconds": 2.99
+    },
+    {
+      "ok": true,
+      "candidates": [
+        {
+          "ticker": "NIFTYBEES.NS",
+          "ok": true,
+          "rows": 4415,
+          "rows_since_2010": 4173,
+          "rows_since_2015": 2942,
+          "first_date": "2009-01-02",
+          "last_date": "2026-12-03",
+          "first_valid_open_date": "2009-01-02",
+          "nan_open_count": 0,
+          "zero_or_neg_open_count": 1,
+          "zero_volume_count": 175,
+          "zero_volume_since_2010": 169,
+          "open_eq_close_since_2010": 182,
+          "last_close": 292.1600036621094,
+          "max_abs_daily_log_ret": 2.299434,
+          "splits": {
+            "2019-12-19": 10.0
+          },
+          "dividends_count": 0,
+          "currency": "INR",
+          "quoteType": "EQUITY",
+          "shortName": "NIP IND ETF NIFTY BEES"
+        },
+        {
+          "ticker": "SETFNIF50.NS",
+          "ok": true,
+          "rows": 81,
+          "rows_since_2010": 81,
+          "rows_since_2015": 81,
+          "first_date": "2026-07-17",
+          "last_date": "2026-12-01",
+          "first_valid_open_date": "2026-07-17",
+          "nan_open_count": 0,
+          "zero_or_neg_open_count": 0,
+          "zero_volume_count": 4,
+          "zero_volume_since_2010": 4,
+          "open_eq_close_since_2010": 4,
+          "last_close": 280.54998779296875,
+          "max_abs_daily_log_ret": 0.116389,
+          "splits": {},
+          "dividends_count": 0,
+          "currency": "INR",
+          "quoteType": "EQUITY",
+          "shortName": "SBI NIFTY 50 ETF"
+        },
+        {
+          "ticker": "UTINIFTETF.NS",
+          "ok": false,
+          "error": "empty price history",
+          "currency": null,
+          "quoteType": null,
+          "shortName": null
+        },
+        {
+          "ticker": "HDFCNIFETF.NS",
+          "ok": false,
+          "error": "empty price history",
+          "currency": null,
+          "quoteType": null,
+          "shortName": null
+        },
+        {
+          "ticker": "NIFTYIETF.NS",
+          "ok": true,
+          "rows": 21,
+          "rows_since_2010": 21,
+          "rows_since_2015": 21,
+          "first_date": "2026-11-02",
+          "last_date": "2026-12-03",
+          "first_valid_open_date": "2026-11-02",
+          "nan_open_count": 0,
+          "zero_or_neg_open_count": 0,
+          "zero_volume_count": 0,
+          "zero_volume_since_2010": 0,
+          "open_eq_close_since_2010": 0,
+          "last_close": 290.79998779296875,
+          "max_abs_daily_log_ret": 0.023962,
+          "splits": {},
+          "dividends_count": 0,
+          "currency": "INR",
+          "quoteType": "EQUITY",
+          "shortName": "ICICI PRUD NIFTY ETF"
+        },
+        {
+          "ticker": "^NSEI",
+          "ok": true,
+          "rows": 4713,
+          "rows_since_2010": 4155,
+          "rows_since_2015": 2934,
+          "first_date": "2007-09-17",
+          "last_date": "2026-12-03",
+          "first_valid_open_date": "2007-09-17",
+          "nan_open_count": 0,
+          "zero_or_neg_open_count": 0,
+          "zero_volume_count": 1334,
+          "zero_volume_since_2010": 776,
+          "open_eq_close_since_2010": 1,
+          "last_close": 25567.94921875,
+          "max_abs_daily_log_ret": 0.163343,
+          "splits": {},
+          "dividends_count": 0,
+          "currency": "INR",
+          "quoteType": "INDEX",
+          "shortName": "NIFTY 50"
+        }
+      ],
+      "check": "etf_candidates",
+      "seconds": 7.5
+    },
+    {
+      "ok": true,
+      "endpoints": {
+        "nse_home": {
+          "url": "https://www.nseindia.com/",
+          "status_code": 403,
+          "content_type": "text/html",
+          "bytes": 370,
+          "ok": false
+        },
+        "nse_bhavcopy_2019_split": {
+          "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/DEC/cm19DEC2019bhav.csv.zip",
+          "status_code": 200,
+          "content_type": "application/zip",
+          "bytes": 67902,
+          "ok": true,
+          "niftybees": {
+            "open": 129.2,
+            "close": 130.2,
+            "volume": 271593
+          }
+        },
+        "nse_old_bhavcopy_2024": {
+          "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/JUL/cm05JUL2024bhav.csv.zip",
+          "status_code": 200,
+          "content_type": "application/zip",
+          "bytes": 109203,
+          "ok": true,
+          "niftybees": {
+            "open": 271.99,
+            "close": 270.53,
+            "volume": 3971873
+          }
+        },
+        "nse_udiff_bhavcopy_2026": {
+          "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261112_F_0000.csv.zip",
+          "status_code": 200,
+          "content_type": "application/zip",
+          "bytes": 208828,
+          "ok": true,
+          "niftybees": {
+            "open": 286.8,
+            "close": 288.22,
+            "volume": 9873872
+          }
+        }
+      },
+      "check": "bhavcopy_sources",
+      "seconds": 0.86
+    },
+    {
+      "ok": true,
+      "sources": {
+        "oecd_IND_IR3TIB": {
+          "ok": true,
+          "months": 180,
+          "first_period": "2011-11",
+          "first_pct": 8.868967,
+          "last_period": "2026-10",
+          "last_pct": 5.61
+        },
+        "rbi_handbook_table218": {
+          "ok": true,
+          "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/218T_HBIE31072026D5086AE4949E4B9E80DEE6FC431C0761.XLSX",
+          "auction_rows": 49,
+          "latest_yield_pct": 5.2476
+        },
+        "rbi_wss_table5": {
+          "ok": true,
+          "url": "https://rbidocs.rbi.org.in/rdocs/Wss/DOCs/5T_271120265E030D51589242ED944DB12C892E6E07.XLSX",
+          "latest_yield_pct": 5.86
+        }
+      },
+      "check": "tbill_sources",
+      "seconds": 2.15
+    },
+    {
+      "ok": true,
+      "stocks": [
+        {
+          "ticker": "RELIANCE.NS",
+          "ok": true,
+          "first_date": "1996-01-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "TCS.NS",
+          "ok": true,
+          "first_date": "2002-08-12",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "HDFCBANK.NS",
+          "ok": true,
+          "first_date": "1996-01-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "INFY.NS",
+          "ok": true,
+          "first_date": "1996-01-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "ICICIBANK.NS",
+          "ok": true,
+          "first_date": "2002-07-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "ITC.NS",
+          "ok": true,
+          "first_date": "1996-01-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "LT.NS",
+          "ok": true,
+          "first_date": "2002-07-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "SBIN.NS",
+          "ok": true,
+          "first_date": "1996-01-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "HINDUNILVR.NS",
+          "ok": true,
+          "first_date": "1996-01-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "KOTAKBANK.NS",
+          "ok": true,
+          "first_date": "2001-07-02",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4175,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "BHARTIARTL.NS",
+          "ok": true,
+          "first_date": "2002-07-01",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4175,
+          "nan_close_since_2010": 0
+        },
+        {
+          "ticker": "AXISBANK.NS",
+          "ok": true,
+          "first_date": "1998-11-27",
+          "last_date": "2026-12-03",
+          "rows_since_2010": 4176,
+          "nan_close_since_2010": 0
+        }
+      ],
+      "check": "stage2_universe",
+      "seconds": 7.34
+    }
+  ]
+}

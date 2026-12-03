@@ -1,0 +1,19 @@
+# environments
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# secrets: never commit
+.env
+
+# raw downloaded market data: kept local with hashes in manifests, never committed
+data/raw/
+
+.DS_Store
