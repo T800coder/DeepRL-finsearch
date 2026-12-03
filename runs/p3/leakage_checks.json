@@ -1,0 +1,53 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "future_truncation_invariance",
+      "passed": true,
+      "cutoffs_tested": [
+        100,
+        500,
+        1500,
+        2500
+      ],
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "chronological_boundary_purge",
+      "passed": true,
+      "folds_checked": 9,
+      "violations": []
+    },
+    {
+      "name": "train_only_scaler_isolation",
+      "passed": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "name": "planted_leak_detector",
+      "passed": true,
+      "planted_leak_test_auc": 1.0,
+      "threshold": "> 0.95 (confirms detector catches future target leakage)"
+    },
+    {
+      "name": "shuffled_label_control",
+      "passed": true,
+      "mean_oos_auc": 0.4832,
+      "per_fold_aucs": [
+        0.421,
+        0.411,
+        0.522,
+        0.5427,
+        0.5235,
+        0.4716,
+        0.4683,
+        0.4968,
+        0.4917
+      ],
+      "expected_band": [
+        0.42,
+        0.58
+      ]
+    }
+  ]
+}

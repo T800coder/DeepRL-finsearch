@@ -80,6 +80,21 @@ def fetch_data() -> None:
 
 
 @app.command()
+def baselines() -> None:
+    """Run all 9 Phase 3 walk-forward baselines + 5 leakage checks and freeze runs/p3/."""
+    from finrl.baselines.runner import run_phase3_baselines
+
+    res = run_phase3_baselines()
+    manifest = res["manifest"]
+    leak_ok = res["leakage_checks"]["all_passed"]
+    typer.echo(
+        f"Leakage checks all_passed={leak_ok} | backend={manifest['tree_backend']} "
+        f"| configs_tried={manifest['total_configs_tried']}"
+    )
+    typer.echo(f"written to {res['written_to']}")
+
+
+@app.command()
 def report() -> None:
     """Rebuild tables and figures from saved runs/ manifests (implemented in P4)."""
     typer.echo("Report builder is scheduled for Phase 4 after P2-P4 runs exist.")
