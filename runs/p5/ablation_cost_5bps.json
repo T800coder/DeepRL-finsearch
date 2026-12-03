@@ -1,0 +1,291 @@
+{
+  "cost_bps": 5.0,
+  "n_seeds": 10,
+  "bh_ann_return": 0.15303192967120213,
+  "seed_spread": {
+    "ann_return_mean": 0.057304568421560044,
+    "ann_return_std": 0.09892460969630054,
+    "ann_return_min": -0.0607204378886835,
+    "ann_return_max": 0.22592250439574496,
+    "excess_vs_buy_hold_mean": -0.09572736124964207,
+    "excess_vs_exposure_matched_mean": -0.04484267159505516,
+    "excess_vs_exposure_matched_std": 0.09746648670051487,
+    "ann_vol_mean": 0.37519186562632567,
+    "sharpe_rf_mean": -0.009812255535943509,
+    "max_drawdown_mean": -0.4537833559065871,
+    "avg_exposure_mean": 0.5304543409806568,
+    "n_trades_mean": 478.4
+  },
+  "bootstrap_20d_on_seed_mean_curve": {
+    "block_size": 20,
+    "n_boot": 2000,
+    "alpha": 0.05,
+    "ann_return": {
+      "point": 0.053228420863468885,
+      "ci_low": -0.036494864256533206,
+      "ci_high": 0.13934695204608863
+    },
+    "excess_ann_return": {
+      "point": -0.048898121951102165,
+      "ci_low": -0.09349617614706611,
+      "ci_high": -0.006962561784100734,
+      "excludes_zero": true
+    }
+  },
+  "random_timing_percentile": 39.1,
+  "random_timing_null_summary": {
+    "ann_return_mean": 0.07728640936692337,
+    "ann_return_std": 0.06334294613346672,
+    "ann_return_p05": -0.02238737215004417,
+    "ann_return_p50": 0.07746992657987503,
+    "ann_return_p95": 0.17710523467692446,
+    "sharpe_mean": 0.053321244807190686,
+    "sharpe_p50": 0.05632146790187785
+  },
+  "mean_train_minus_test_gap": 0.05088765829469097,
+  "overfitting_per_fold": [
+    {
+      "fold_id": 1,
+      "test_year": 2017,
+      "train_ann_mean": 0.15054752558751383,
+      "val_ann_mean": 0.18634401168073206,
+      "test_ann_mean": 0.10850617697405862,
+      "train_minus_test_gap": 0.04204134861345521
+    },
+    {
+      "fold_id": 2,
+      "test_year": 2018,
+      "train_ann_mean": 0.1107190758473107,
+      "val_ann_mean": 0.26733473635599225,
+      "test_ann_mean": 0.012004656444753984,
+      "train_minus_test_gap": 0.09871441940255671
+    },
+    {
+      "fold_id": 3,
+      "test_year": 2019,
+      "train_ann_mean": 0.12653410022357306,
+      "val_ann_mean": 0.194172682230896,
+      "test_ann_mean": 0.0824562002208111,
+      "train_minus_test_gap": 0.04407790000276196
+    },
+    {
+      "fold_id": 4,
+      "test_year": 2020,
+      "train_ann_mean": 0.10241884939402976,
+      "val_ann_mean": 0.16876373321305968,
+      "test_ann_mean": 0.07266297519178233,
+      "train_minus_test_gap": 0.02975587420224743
+    },
+    {
+      "fold_id": 5,
+      "test_year": 2021,
+      "train_ann_mean": 0.11255607504424807,
+      "val_ann_mean": 0.42761329350108035,
+      "test_ann_mean": 0.1232965709568846,
+      "train_minus_test_gap": -0.010740495912636525
+    },
+    {
+      "fold_id": 6,
+      "test_year": 2022,
+      "train_ann_mean": 0.12352405288795362,
+      "val_ann_mean": 0.48741938776080385,
+      "test_ann_mean": 0.11213142256499198,
+      "train_minus_test_gap": 0.011392630322961644
+    },
+    {
+      "fold_id": 7,
+      "test_year": 2023,
+      "train_ann_mean": 0.11289347128595036,
+      "val_ann_mean": 0.3916620520850024,
+      "test_ann_mean": 0.07201542892376465,
+      "train_minus_test_gap": 0.0408780423621857
+    },
+    {
+      "fold_id": 8,
+      "test_year": 2024,
+      "train_ann_mean": 0.12917881182367502,
+      "val_ann_mean": 0.2737812716850214,
+      "test_ann_mean": -0.018245989269125257,
+      "train_minus_test_gap": 0.1474248010928003
+    },
+    {
+      "fold_id": 9,
+      "test_year": 2025,
+      "train_ann_mean": 0.12192433085841543,
+      "val_ann_mean": 0.13044224181215575,
+      "test_ann_mean": 0.06747992629252916,
+      "train_minus_test_gap": 0.05444440456588627
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 0,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": 0.25201623669050033,
+      "ann_return": 0.02580567367878568,
+      "excess_vs_buy_hold": -0.12722625599241644,
+      "excess_vs_exposure_matched": -0.08196419427325291,
+      "ann_vol": 0.41304567585841784,
+      "sharpe_rf": -0.0690625741720963,
+      "max_drawdown": -0.483303316650171,
+      "avg_exposure": 0.528115159694107,
+      "ann_turnover": 70.17004048582996,
+      "n_trades": 619,
+      "total_cost_paid": 0.3095
+    },
+    {
+      "seed": 1,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": 5.030734234398244,
+      "ann_return": 0.22592250439574496,
+      "excess_vs_buy_hold": 0.07289057472454283,
+      "excess_vs_exposure_matched": 0.12979111208160582,
+      "ann_vol": 0.3868653714554396,
+      "sharpe_rf": 0.38690277931203465,
+      "max_drawdown": -0.3534820156916447,
+      "avg_exposure": 0.5663517768780927,
+      "ann_turnover": 50.33198380566802,
+      "n_trades": 444,
+      "total_cost_paid": 0.222
+    },
+    {
+      "seed": 2,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": 2.484925552463149,
+      "ann_return": 0.15202852147666698,
+      "excess_vs_buy_hold": -0.0010034081945351492,
+      "excess_vs_exposure_matched": 0.04212075288740608,
+      "ann_vol": 0.35073348293078477,
+      "sharpe_rf": 0.24952575908149355,
+      "max_drawdown": -0.39705174315907865,
+      "avg_exposure": 0.5780476833108412,
+      "ann_turnover": 46.02429149797571,
+      "n_trades": 406,
+      "total_cost_paid": 0.203
+    },
+    {
+      "seed": 3,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": -0.060103231639363486,
+      "ann_return": -0.007002036526494404,
+      "excess_vs_buy_hold": -0.16003396619769653,
+      "excess_vs_exposure_matched": -0.10820448576927089,
+      "ann_vol": 0.3703819372562757,
+      "sharpe_rf": -0.1647816694217026,
+      "max_drawdown": -0.4384818270056621,
+      "avg_exposure": 0.5465587044534413,
+      "ann_turnover": 48.74493927125506,
+      "n_trades": 430,
+      "total_cost_paid": 0.21500000000000002
+    },
+    {
+      "seed": 4,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": 1.2777081228853415,
+      "ann_return": 0.09780725633094207,
+      "excess_vs_buy_hold": -0.05522467334026006,
+      "excess_vs_exposure_matched": 0.0027627149771163317,
+      "ann_vol": 0.3498316648667732,
+      "sharpe_rf": 0.11236409275299536,
+      "max_drawdown": -0.3095979850661307,
+      "avg_exposure": 0.46468735942420153,
+      "ann_turnover": 47.38461538461539,
+      "n_trades": 418,
+      "total_cost_paid": 0.20900000000000002
+    },
+    {
+      "seed": 5,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": -0.42454427949786633,
+      "ann_return": -0.0607204378886835,
+      "excess_vs_buy_hold": -0.21375236755988564,
+      "excess_vs_exposure_matched": -0.15007183751884717,
+      "ann_vol": 0.3534489496365226,
+      "sharpe_rf": -0.33004623625232266,
+      "max_drawdown": -0.7096353097187524,
+      "avg_exposure": 0.5222672064777328,
+      "ann_turnover": 50.21862348178138,
+      "n_trades": 443,
+      "total_cost_paid": 0.22150000000000003
+    },
+    {
+      "seed": 6,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": 0.36483331598987734,
+      "ann_return": 0.03588768232322048,
+      "excess_vs_buy_hold": -0.11714424734798165,
+      "excess_vs_exposure_matched": -0.07310673425051017,
+      "ann_vol": 0.39141776852602234,
+      "sharpe_rf": -0.04789147256923637,
+      "max_drawdown": -0.422514814027692,
+      "avg_exposure": 0.5618533513270355,
+      "ann_turnover": 62.008097165991906,
+      "n_trades": 547,
+      "total_cost_paid": 0.27349999999999997
+    },
+    {
+      "seed": 7,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": -0.31882069116336365,
+      "ann_return": -0.042588888074729665,
+      "excess_vs_buy_hold": -0.1956208177459318,
+      "excess_vs_exposure_matched": -0.1469084988342374,
+      "ann_vol": 0.3686493375668777,
+      "sharpe_rf": -0.26456616663367544,
+      "max_drawdown": -0.6323542880344721,
+      "avg_exposure": 0.540710751237067,
+      "ann_turnover": 49.76518218623482,
+      "n_trades": 439,
+      "total_cost_paid": 0.21950000000000003
+    },
+    {
+      "seed": 8,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": 3.010993623249531,
+      "ann_return": 0.17053617209783023,
+      "excess_vs_buy_hold": 0.017504242426628097,
+      "excess_vs_exposure_matched": 0.06112233483887594,
+      "ann_vol": 0.4116979143482964,
+      "sharpe_rf": 0.25127913657550843,
+      "max_drawdown": -0.28057552281604037,
+      "avg_exposure": 0.5321637426900585,
+      "ann_turnover": 57.1336032388664,
+      "n_trades": 504,
+      "total_cost_paid": 0.252
+    },
+    {
+      "seed": 9,
+      "n_days": 2223,
+      "annualized": true,
+      "period_return": -0.19748052537135985,
+      "ann_return": -0.024630763597682365,
+      "excess_vs_buy_hold": -0.1776626932688845,
+      "excess_vs_exposure_matched": -0.1239678800894373,
+      "ann_vol": 0.35584655381784625,
+      "sharpe_rf": -0.2218462040324337,
+      "max_drawdown": -0.5108367368962272,
+      "avg_exposure": 0.4637876743139901,
+      "ann_turnover": 60.53441295546559,
+      "n_trades": 534,
+      "total_cost_paid": 0.267
+    }
+  ],
+  "variant": "ablation_cost_5bps",
+  "hyperparams": {
+    "lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.02
+  },
+  "vol_penalty": 0.0,
+  "fixed_start": false,
+  "configs_evaluated": 90
+}

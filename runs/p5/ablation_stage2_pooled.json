@@ -1,0 +1,390 @@
+{
+  "variant": "stage2_pooled_10stocks",
+  "selection_rule": "10 diversified liquid Nifty 50 large caps continuously listed since 2010-01-01; fixed a priori before any Stage 2 results. Note: survivor selection creates upward survivorship bias on the 10-stock panel, so Stage 2 policies are evaluated both on the 10-stock panel and transferred to NIFTYBEES.NS.",
+  "tickers": [
+    "RELIANCE.NS",
+    "TCS.NS",
+    "HDFCBANK.NS",
+    "INFY.NS",
+    "ICICIBANK.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SBIN.NS",
+    "HINDUNILVR.NS",
+    "KOTAKBANK.NS"
+  ],
+  "cost_bps": 10.0,
+  "configs_evaluated": 90,
+  "niftybees_transfer": {
+    "cost_bps": 10.0,
+    "n_seeds": 10,
+    "bh_ann_return": 0.15244389334043268,
+    "seed_spread": {
+      "ann_return_mean": 0.06840698603833159,
+      "ann_return_std": 0.05260591833195695,
+      "ann_return_min": -0.023291224356936528,
+      "ann_return_max": 0.14716238873995993,
+      "excess_vs_buy_hold_mean": -0.08403690730210109,
+      "excess_vs_exposure_matched_mean": -0.040087578028135853,
+      "excess_vs_exposure_matched_std": 0.04661652086645919,
+      "ann_vol_mean": 0.36315030220268874,
+      "sharpe_rf_mean": 0.028882759817246438,
+      "max_drawdown_mean": -0.39007517040815476,
+      "avg_exposure_mean": 0.5314889788573999,
+      "n_trades_mean": 399.9
+    },
+    "bootstrap_20d_on_seed_mean_curve": {
+      "block_size": 20,
+      "n_boot": 2000,
+      "alpha": 0.05,
+      "ann_return": {
+        "point": 0.0672379620632312,
+        "ci_low": -0.009074181518013173,
+        "ci_high": 0.14912263187947866
+      },
+      "excess_ann_return": {
+        "point": -0.041185279475475206,
+        "ci_low": -0.08578914630628437,
+        "ci_high": 0.006662175629539238,
+        "excludes_zero": false
+      }
+    },
+    "random_timing_percentile": 59.0,
+    "random_timing_null_summary": {
+      "ann_return_mean": 0.057545364327819,
+      "ann_return_std": 0.05553478346902508,
+      "ann_return_p05": -0.029851627969185633,
+      "ann_return_p50": 0.05394412774950551,
+      "ann_return_p95": 0.15042792484960593,
+      "sharpe_mean": 0.002969674292007074,
+      "sharpe_p50": -0.003833148667647549
+    },
+    "mean_train_minus_test_gap": -0.02891638689300337,
+    "overfitting_per_fold": [
+      {
+        "fold_id": 1,
+        "test_year": 2017,
+        "train_ann_mean": 0.045414856203533284,
+        "val_ann_mean": 0.1816334117096401,
+        "test_ann_mean": 0.17798913292161883,
+        "train_minus_test_gap": -0.13257427671808555
+      },
+      {
+        "fold_id": 2,
+        "test_year": 2018,
+        "train_ann_mean": 0.03097322671375532,
+        "val_ann_mean": 0.218932009530271,
+        "test_ann_mean": -0.03820726802042354,
+        "train_minus_test_gap": 0.06918049473417887
+      },
+      {
+        "fold_id": 3,
+        "test_year": 2019,
+        "train_ann_mean": 0.04852196662759507,
+        "val_ann_mean": 0.19493046556653149,
+        "test_ann_mean": 0.06802561708271011,
+        "train_minus_test_gap": -0.01950365045511504
+      },
+      {
+        "fold_id": 4,
+        "test_year": 2020,
+        "train_ann_mean": 0.040346502089690234,
+        "val_ann_mean": 0.15056506454789226,
+        "test_ann_mean": 0.10844720327460464,
+        "train_minus_test_gap": -0.0681007011849144
+      },
+      {
+        "fold_id": 5,
+        "test_year": 2021,
+        "train_ann_mean": 0.05521872206011934,
+        "val_ann_mean": 0.39899071702868355,
+        "test_ann_mean": 0.19619738274986553,
+        "train_minus_test_gap": -0.14097866068974618
+      },
+      {
+        "fold_id": 6,
+        "test_year": 2022,
+        "train_ann_mean": 0.06824654100972094,
+        "val_ann_mean": 0.7318623657534996,
+        "test_ann_mean": 0.06619631489285169,
+        "train_minus_test_gap": 0.0020502261168692526
+      },
+      {
+        "fold_id": 7,
+        "test_year": 2023,
+        "train_ann_mean": 0.03953759099056642,
+        "val_ann_mean": 0.438492074826981,
+        "test_ann_mean": 0.07120030023751739,
+        "train_minus_test_gap": -0.03166270924695097
+      },
+      {
+        "fold_id": 8,
+        "test_year": 2024,
+        "train_ann_mean": 0.06077725891831315,
+        "val_ann_mean": 0.2608117737347029,
+        "test_ann_mean": 0.0030403615182118733,
+        "train_minus_test_gap": 0.057736897400101274
+      },
+      {
+        "fold_id": 9,
+        "test_year": 2025,
+        "train_ann_mean": 0.04984385163786018,
+        "val_ann_mean": 0.13214594416589218,
+        "test_ann_mean": 0.0462389536312278,
+        "train_minus_test_gap": 0.0036048980066323844
+      }
+    ],
+    "per_seed": [
+      {
+        "seed": 0,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 1.9976650599095858,
+        "ann_return": 0.13252627689393454,
+        "excess_vs_buy_hold": -0.019917616446498143,
+        "excess_vs_exposure_matched": 0.014193178152181588,
+        "ann_vol": 0.3780108348269001,
+        "sharpe_rf": 0.18635109909292974,
+        "max_drawdown": -0.30557022169416903,
+        "avg_exposure": 0.5744489428699955,
+        "ann_turnover": 59.174089068825914,
+        "n_trades": 522,
+        "total_cost_paid": 0.522
+      },
+      {
+        "seed": 1,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 0.1845561548845014,
+        "ann_return": 0.019385126650569455,
+        "excess_vs_buy_hold": -0.13305876668986322,
+        "excess_vs_exposure_matched": -0.08561487067133944,
+        "ann_vol": 0.30988880360464355,
+        "sharpe_rf": -0.11231396096421606,
+        "max_drawdown": -0.36981656493149784,
+        "avg_exposure": 0.5420602789023842,
+        "ann_turnover": 43.417004048582996,
+        "n_trades": 383,
+        "total_cost_paid": 0.383
+      },
+      {
+        "seed": 2,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 0.7388671761390602,
+        "ann_return": 0.06472310362682167,
+        "excess_vs_buy_hold": -0.08772078971361101,
+        "excess_vs_exposure_matched": -0.03577469318268066,
+        "ann_vol": 0.33952873234612246,
+        "sharpe_rf": 0.025652418324833032,
+        "max_drawdown": -0.3964288376056875,
+        "avg_exposure": 0.49617633828160146,
+        "ann_turnover": 54.29959514170041,
+        "n_trades": 479,
+        "total_cost_paid": 0.47900000000000004
+      },
+      {
+        "seed": 3,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 0.9736095079609699,
+        "ann_return": 0.08011726614425349,
+        "excess_vs_buy_hold": -0.07232662719617919,
+        "excess_vs_exposure_matched": -0.037793085597675094,
+        "ann_vol": 0.38540673046275675,
+        "sharpe_rf": 0.059842959258329886,
+        "max_drawdown": -0.5191209205644238,
+        "avg_exposure": 0.6180836707152496,
+        "ann_turnover": 40.016194331983804,
+        "n_trades": 353,
+        "total_cost_paid": 0.353
+      },
+      {
+        "seed": 4,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 2.3571967433735854,
+        "ann_return": 0.14716238873995993,
+        "excess_vs_buy_hold": -0.005281504600472747,
+        "excess_vs_exposure_matched": 0.02878592141727003,
+        "ann_vol": 0.34883118835136045,
+        "sharpe_rf": 0.23875282420306532,
+        "max_drawdown": -0.3835373819852377,
+        "avg_exposure": 0.5681511470985156,
+        "ann_turnover": 46.25101214574899,
+        "n_trades": 408,
+        "total_cost_paid": 0.40800000000000003
+      },
+      {
+        "seed": 5,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 0.5612695057681647,
+        "ann_return": 0.051798906184334303,
+        "excess_vs_buy_hold": -0.10064498715609838,
+        "excess_vs_exposure_matched": -0.029139588935493538,
+        "ann_vol": 0.32201098388837485,
+        "sharpe_rf": -0.010877927798369954,
+        "max_drawdown": -0.32037207618238306,
+        "avg_exposure": 0.43049932523616735,
+        "ann_turnover": 29.927125506072876,
+        "n_trades": 264,
+        "total_cost_paid": 0.264
+      },
+      {
+        "seed": 6,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 0.5324168443444552,
+        "ann_return": 0.04957719860712397,
+        "excess_vs_buy_hold": -0.1028666947333087,
+        "excess_vs_exposure_matched": -0.06752953102119197,
+        "ann_vol": 0.3419714622695063,
+        "sharpe_rf": -0.016425549919960175,
+        "max_drawdown": -0.3806778354105542,
+        "avg_exposure": 0.5618533513270355,
+        "ann_turnover": 52.48582995951417,
+        "n_trades": 463,
+        "total_cost_paid": 0.463
+      },
+      {
+        "seed": 7,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 1.6675974690689581,
+        "ann_return": 0.11764823046220824,
+        "excess_vs_buy_hold": -0.03479566287822444,
+        "excess_vs_exposure_matched": 0.0030683096986139635,
+        "ann_vol": 0.407131512418906,
+        "sharpe_rf": 0.1405456811169296,
+        "max_drawdown": -0.32536521938594365,
+        "avg_exposure": 0.5137201979307242,
+        "ann_turnover": 45.68421052631579,
+        "n_trades": 403,
+        "total_cost_paid": 0.403
+      },
+      {
+        "seed": 8,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": -0.1877055778500477,
+        "ann_return": -0.023291224356936528,
+        "excess_vs_buy_hold": -0.17573511769736921,
+        "excess_vs_exposure_matched": -0.11659515102394055,
+        "ann_vol": 0.39452275661962294,
+        "sharpe_rf": -0.19662246011402698,
+        "max_drawdown": -0.5107337557482436,
+        "avg_exposure": 0.49347728295096716,
+        "ann_turnover": 36.388663967611336,
+        "n_trades": 321,
+        "total_cost_paid": 0.321
+      },
+      {
+        "seed": 9,
+        "n_days": 2223,
+        "annualized": true,
+        "period_return": 0.4672885908124891,
+        "ann_return": 0.04442258743104686,
+        "excess_vs_buy_hold": -0.10802130590938583,
+        "excess_vs_exposure_matched": -0.07447626911710281,
+        "ann_vol": 0.40420001723869387,
+        "sharpe_rf": -0.026077485027049985,
+        "max_drawdown": -0.38912889057340727,
+        "avg_exposure": 0.5164192532613585,
+        "ann_turnover": 45.68421052631579,
+        "n_trades": 403,
+        "total_cost_paid": 0.403
+      }
+    ]
+  },
+  "panel_10stocks_equal_weight": {
+    "n_stocks": 10,
+    "pooled_ddqn_equal_weight_yr_ann": 0.07407423875662239,
+    "buy_and_hold_equal_weight_yr_ann": 0.18854183937517674,
+    "exposure_matched_equal_weight_yr_ann": 0.12497797155855805,
+    "excess_vs_em_equal_weight_yr_ann": -0.05090373280193568,
+    "avg_exposure_mean": 0.5285368677147314
+  },
+  "panel_per_stock": [
+    {
+      "ticker": "RELIANCE.NS",
+      "pooled_ddqn_mean_yr_ann": 0.12755258072858872,
+      "buy_and_hold_mean_yr_ann": 0.25332891451152395,
+      "exposure_matched_mean_yr_ann": 0.16199173503721379,
+      "excess_vs_em_mean_yr_ann": -0.03443915430862507,
+      "avg_exposure_mean": 0.5327837791753479
+    },
+    {
+      "ticker": "TCS.NS",
+      "pooled_ddqn_mean_yr_ann": 0.07120167998841384,
+      "buy_and_hold_mean_yr_ann": 0.1658794767102367,
+      "exposure_matched_mean_yr_ann": 0.10761139997942659,
+      "excess_vs_em_mean_yr_ann": -0.03640971999101275,
+      "avg_exposure_mean": 0.5210166563831814
+    },
+    {
+      "ticker": "HDFCBANK.NS",
+      "pooled_ddqn_mean_yr_ann": 0.05653197444839286,
+      "buy_and_hold_mean_yr_ann": 0.1620850133363912,
+      "exposure_matched_mean_yr_ann": 0.11475073961757054,
+      "excess_vs_em_mean_yr_ann": -0.05821876516917768,
+      "avg_exposure_mean": 0.5440318188009823
+    },
+    {
+      "ticker": "INFY.NS",
+      "pooled_ddqn_mean_yr_ann": 0.08881306814002302,
+      "buy_and_hold_mean_yr_ann": 0.2068784972758532,
+      "exposure_matched_mean_yr_ann": 0.1243525724967375,
+      "excess_vs_em_mean_yr_ann": -0.03553950435671449,
+      "avg_exposure_mean": 0.5281107891244374
+    },
+    {
+      "ticker": "ICICIBANK.NS",
+      "pooled_ddqn_mean_yr_ann": 0.1016506611348457,
+      "buy_and_hold_mean_yr_ann": 0.2392006068180339,
+      "exposure_matched_mean_yr_ann": 0.15262638756907332,
+      "excess_vs_em_mean_yr_ann": -0.050975726434227625,
+      "avg_exposure_mean": 0.5242910088316068
+    },
+    {
+      "ticker": "ITC.NS",
+      "pooled_ddqn_mean_yr_ann": 0.028462864316278858,
+      "buy_and_hold_mean_yr_ann": 0.11470380064885899,
+      "exposure_matched_mean_yr_ann": 0.08589730839526731,
+      "excess_vs_em_mean_yr_ann": -0.057434444078988456,
+      "avg_exposure_mean": 0.5321584210381871
+    },
+    {
+      "ticker": "LT.NS",
+      "pooled_ddqn_mean_yr_ann": 0.06027079542232856,
+      "buy_and_hold_mean_yr_ann": 0.2296258804562486,
+      "exposure_matched_mean_yr_ann": 0.14973484140903875,
+      "excess_vs_em_mean_yr_ann": -0.08946404598671019,
+      "avg_exposure_mean": 0.5398318358060763
+    },
+    {
+      "ticker": "SBIN.NS",
+      "pooled_ddqn_mean_yr_ann": 0.1025670252154196,
+      "buy_and_hold_mean_yr_ann": 0.20414388983593437,
+      "exposure_matched_mean_yr_ann": 0.13355576871013813,
+      "excess_vs_em_mean_yr_ann": -0.03098874349471853,
+      "avg_exposure_mean": 0.5190363723543895
+    },
+    {
+      "ticker": "HINDUNILVR.NS",
+      "pooled_ddqn_mean_yr_ann": 0.06306344825214684,
+      "buy_and_hold_mean_yr_ann": 0.1600828052063907,
+      "exposure_matched_mean_yr_ann": 0.11622963307529066,
+      "excess_vs_em_mean_yr_ann": -0.05316618482314382,
+      "avg_exposure_mean": 0.520116964743369
+    },
+    {
+      "ticker": "KOTAKBANK.NS",
+      "pooled_ddqn_mean_yr_ann": 0.04062828991978592,
+      "buy_and_hold_mean_yr_ann": 0.1494895089522958,
+      "exposure_matched_mean_yr_ann": 0.10302932929582405,
+      "excess_vs_em_mean_yr_ann": -0.06240103937603813,
+      "avg_exposure_mean": 0.523991030889736
+    }
+  ]
+}

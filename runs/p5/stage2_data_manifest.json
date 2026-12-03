@@ -1,0 +1,596 @@
+{
+  "fetched_at_utc": "2026-12-03T13:03:29+00:00",
+  "selection_rule": "10 diversified liquid Nifty 50 large caps continuously listed since 2010-01-01; fixed a priori before any Stage 2 results. Note: survivor selection creates upward survivorship bias on the 10-stock panel, so Stage 2 policies are evaluated both on the 10-stock panel and transferred to NIFTYBEES.NS.",
+  "tickers": [
+    "RELIANCE.NS",
+    "TCS.NS",
+    "HDFCBANK.NS",
+    "INFY.NS",
+    "ICICIBANK.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SBIN.NS",
+    "HINDUNILVR.NS",
+    "KOTAKBANK.NS"
+  ],
+  "all_clean_ohlc": true,
+  "stocks": {
+    "RELIANCE.NS": {
+      "csv_name": "RELIANCE.NS.csv",
+      "sha256": "1ae3ea763f67f4c5367f74dd1e4dbef588590642e1e420409e54bad6e4aca2e9",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 0,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2017-02-22",
+            "open": 238.3998,
+            "close": 263.374,
+            "log_ret": 0.104027
+          },
+          {
+            "date": "2020-03-09",
+            "open": 552.1871,
+            "close": 496.1246,
+            "log_ret": -0.131712
+          },
+          {
+            "date": "2020-03-20",
+            "open": 418.3539,
+            "close": 453.2873,
+            "log_ret": 0.103676
+          },
+          {
+            "date": "2020-03-23",
+            "open": 407.9785,
+            "close": 393.6624,
+            "log_ret": -0.141033
+          },
+          {
+            "date": "2020-03-25",
+            "open": 429.1746,
+            "close": 481.9197,
+            "log_ret": 0.137307
+          },
+          {
+            "date": "2020-04-07",
+            "open": 490.7588,
+            "close": 537.0694,
+            "log_ret": 0.112795
+          },
+          {
+            "date": "2026-11-02",
+            "open": 1228.1,
+            "close": 1300.0,
+            "log_ret": 0.109729
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "TCS.NS": {
+      "csv_name": "TCS.NS.csv",
+      "sha256": "4e7b15472d3158b54373c07b389df28d60f1c7e82014fb6a04f9a264d9229f14",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 1,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2012-04-24",
+            "open": 399.1303,
+            "close": 424.8141,
+            "log_ret": 0.115206
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "HDFCBANK.NS": {
+      "csv_name": "HDFCBANK.NS.csv",
+      "sha256": "624d7836488f379fd838d53016b887f89aa9287ab218c2419d547c9a47722785",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 3,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2020-03-18",
+            "open": 458.8942,
+            "close": 408.5323,
+            "log_ret": -0.106147
+          },
+          {
+            "date": "2020-03-23",
+            "open": 370.1902,
+            "close": 359.4516,
+            "log_ret": -0.134754
+          },
+          {
+            "date": "2020-03-25",
+            "open": 358.9391,
+            "close": 399.1447,
+            "log_ret": 0.109747
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "INFY.NS": {
+      "csv_name": "INFY.NS.csv",
+      "sha256": "6dcba573e52e1ab8f193da59dc4d5f8928efa677b2828a10bbccba7846cce9a7",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 2,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2011-04-15",
+            "open": 273.4479,
+            "close": 248.0083,
+            "log_ret": -0.100694
+          },
+          {
+            "date": "2012-04-13",
+            "open": 211.5652,
+            "close": 201.8649,
+            "log_ret": -0.135306
+          },
+          {
+            "date": "2013-01-11",
+            "open": 216.1113,
+            "close": 232.4933,
+            "log_ret": 0.155165
+          },
+          {
+            "date": "2013-04-12",
+            "open": 225.0309,
+            "close": 196.879,
+            "log_ret": -0.239002
+          },
+          {
+            "date": "2013-07-12",
+            "open": 241.1808,
+            "close": 243.1797,
+            "log_ret": 0.103552
+          },
+          {
+            "date": "2015-07-21",
+            "open": 374.5538,
+            "close": 402.6544,
+            "log_ret": 0.105495
+          },
+          {
+            "date": "2017-08-18",
+            "open": 385.9415,
+            "close": 350.0545,
+            "log_ret": -0.100491
+          },
+          {
+            "date": "2019-10-22",
+            "open": 561.1806,
+            "close": 522.5695,
+            "log_ret": -0.176595
+          },
+          {
+            "date": "2020-03-23",
+            "open": 444.0052,
+            "close": 432.8639,
+            "log_ret": -0.105798
+          },
+          {
+            "date": "2020-03-24",
+            "open": 429.2051,
+            "close": 484.9525,
+            "log_ret": 0.113627
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "ICICIBANK.NS": {
+      "csv_name": "ICICIBANK.NS.csv",
+      "sha256": "aa7e183b863683513d00a23cc63e67224cf3a33b1dfd72483d11623d3b24250f",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 1,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2017-10-25",
+            "open": 279.2754,
+            "close": 291.1818,
+            "log_ret": 0.137042
+          },
+          {
+            "date": "2018-10-29",
+            "open": 314.7754,
+            "close": 334.2934,
+            "log_ret": 0.101583
+          },
+          {
+            "date": "2020-03-16",
+            "open": 406.851,
+            "close": 386.4221,
+            "log_ret": -0.104318
+          },
+          {
+            "date": "2020-03-23",
+            "open": 298.4245,
+            "close": 272.3849,
+            "log_ret": -0.196597
+          },
+          {
+            "date": "2020-04-07",
+            "open": 295.6911,
+            "close": 312.7631,
+            "log_ret": 0.128942
+          },
+          {
+            "date": "2020-05-04",
+            "open": 344.3176,
+            "close": 324.2244,
+            "log_ret": -0.117372
+          },
+          {
+            "date": "2021-02-01",
+            "open": 529.4242,
+            "close": 579.1057,
+            "log_ret": 0.117245
+          },
+          {
+            "date": "2021-10-25",
+            "open": 769.5281,
+            "close": 809.6398,
+            "log_ret": 0.103027
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "ITC.NS": {
+      "csv_name": "ITC.NS.csv",
+      "sha256": "d0564ce636cf923efa8e71350086cc25a478f3deb148372a636db006cc651538",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 3,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 2,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2015-03-02",
+            "open": 153.0366,
+            "close": 146.7314,
+            "log_ret": -0.13713
+          },
+          {
+            "date": "2017-07-18",
+            "open": 199.4605,
+            "close": 193.9398,
+            "log_ret": -0.133378
+          },
+          {
+            "date": "2020-02-03",
+            "open": 152.4203,
+            "close": 147.1742,
+            "log_ret": -0.12461
+          },
+          {
+            "date": "2020-03-12",
+            "open": 119.8094,
+            "close": 110.4515,
+            "log_ret": -0.11992
+          },
+          {
+            "date": "2020-03-23",
+            "open": 112.0112,
+            "close": 109.3882,
+            "log_ret": -0.12874
+          },
+          {
+            "date": "2026-01-01",
+            "open": 383.9729,
+            "close": 346.9296,
+            "log_ret": -0.102195
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "LT.NS": {
+      "csv_name": "LT.NS.csv",
+      "sha256": "e8101664eb7f80c3f2a057927675384930191053c07784616cfd30aeb39bd6b0",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 0,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2016-05-26",
+            "open": 792.8538,
+            "close": 832.4682,
+            "log_ret": 0.1322
+          },
+          {
+            "date": "2020-03-23",
+            "open": 729.1621,
+            "close": 652.5955,
+            "log_ret": -0.177522
+          },
+          {
+            "date": "2024-06-04",
+            "open": 3750.0132,
+            "close": 3313.0957,
+            "log_ret": -0.135529
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "SBIN.NS": {
+      "csv_name": "SBIN.NS.csv",
+      "sha256": "2a25df90c0d6b73002349906e73d2582b599bd5dd5c16cc236692ba4e3679431",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 1,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2016-03-02",
+            "open": 152.9403,
+            "close": 160.6095,
+            "log_ret": 0.11142
+          },
+          {
+            "date": "2017-10-25",
+            "open": 253.6502,
+            "close": 294.4825,
+            "log_ret": 0.244413
+          },
+          {
+            "date": "2020-03-12",
+            "open": 210.1893,
+            "close": 192.6962,
+            "log_ret": -0.142254
+          },
+          {
+            "date": "2020-03-13",
+            "open": 181.2758,
+            "close": 219.3437,
+            "log_ret": 0.129525
+          },
+          {
+            "date": "2020-03-23",
+            "open": 172.212,
+            "close": 164.5984,
+            "log_ret": -0.144587
+          },
+          {
+            "date": "2021-02-05",
+            "open": 350.7687,
+            "close": 356.2976,
+            "log_ret": 0.101665
+          },
+          {
+            "date": "2024-06-04",
+            "open": 863.7736,
+            "close": 746.4853,
+            "log_ret": -0.155532
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "HINDUNILVR.NS": {
+      "csv_name": "HINDUNILVR.NS.csv",
+      "sha256": "e88095b50e7c1a76c51d611727d8321190404d0f2f43f7f9b65b2be8251d6808",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 2,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2013-04-30",
+            "open": 430.7195,
+            "close": 459.6545,
+            "log_ret": 0.160265
+          },
+          {
+            "date": "2020-03-20",
+            "open": 1639.342,
+            "close": 1818.0746,
+            "log_ret": 0.109828
+          },
+          {
+            "date": "2020-04-07",
+            "open": 1967.2105,
+            "close": 2166.5012,
+            "log_ret": 0.126631
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    },
+    "KOTAKBANK.NS": {
+      "csv_name": "KOTAKBANK.NS.csv",
+      "sha256": "7349f95978424af8e5fee9befcb22fc2a391e008223df1754c1fc82516a7737f",
+      "checks": {
+        "rows": 4176,
+        "first_date": "2010-01-04",
+        "last_date": "2026-12-03",
+        "duplicate_dates": [],
+        "non_positive_price_rows": 0,
+        "ohlc_invariant_violations": 0,
+        "zero_volume_count": 4,
+        "zero_volume_sample": [
+          "2014-04-24",
+          "2014-10-15",
+          "2025-03-18",
+          "2026-01-15"
+        ],
+        "outlier_volume_count": 7,
+        "big_moves_gt_10pct": [
+          {
+            "date": "2020-03-18",
+            "open": 263.6415,
+            "close": 233.0126,
+            "log_ret": -0.121006
+          },
+          {
+            "date": "2020-03-23",
+            "open": 226.1631,
+            "close": 218.3592,
+            "log_ret": -0.139257
+          },
+          {
+            "date": "2020-03-25",
+            "open": 226.6601,
+            "close": 256.5136,
+            "log_ret": 0.112478
+          },
+          {
+            "date": "2020-10-27",
+            "open": 288.7928,
+            "close": 315.664,
+            "log_ret": 0.113784
+          },
+          {
+            "date": "2024-04-25",
+            "open": 331.6797,
+            "close": 327.1876,
+            "log_ret": -0.115097
+          }
+        ],
+        "missing_vs_calendar_count": 0,
+        "missing_vs_calendar_sample": [],
+        "extra_vs_calendar_count": 21,
+        "clean_ohlc": true
+      }
+    }
+  }
+}

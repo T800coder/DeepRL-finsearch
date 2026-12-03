@@ -113,12 +113,55 @@ def eval_agents() -> None:
     typer.echo(f"written to {res['written_to']}")
 
 
+@app.command("fetch-stage2")
+def fetch_stage2() -> None:
+    """Fetch 10-stock Stage 2 pooled universe into data/raw/stage2/ and write manifest."""
+    from finrl.data.stage2 import fetch_stage2_universe
+
+    res = fetch_stage2_universe()
+    typer.echo(
+        f"Fetched {len(res['tickers'])} Stage 2 stocks | all_clean_ohlc={res['all_clean_ohlc']}"
+    )
+    typer.echo(f"written to {res['written_to']}")
+
+
 @app.command()
-def report() -> None:
+def ablations(
+    only: str = typer.Option(
+        "all",
+        help=(
+            "Run 'all' or one stage: fixed_start, cost_0, cost_5, cost_20, "
+            "cost_summary, vol_penalty, stage2_pooled, finalize."
+        ),
+    ),
+) -> None:
+    """Run Phase 5 structured ablations and Stage 2 pooled 10-stock evaluation."""
+    from finrl.eval.ablations import run_phase5_ablations
+
+    res = run_phase5_ablations(only=only)
+    if "manifest" in res:
+        m = res["manifest"]
+        typer.echo(
+            f"Phase 5 complete | p5_configs={m['p5_total_configs']} "
+            f"| total_configs_all_phases={m['p3_plus_p4_plus_p5_total_configs']}"
+        )
+        typer.echo(f"written to {res['written_to']}")
+    else:
+        stage_name = res.get("stage", only)
+        out_p5 = res.get("p5_dir", "runs/p5")
+        typer.echo(f"Completed Phase 5 stage '{stage_name}' -> {out_p5}")
+
+
+@app.command()
+def report(
+    verify_only: bool = typer.Option(
+        False, "--verify-only", help="Fail without modifying README/docs if outputs diverge."
+    ),
+) -> None:
     """Rebuild tables and figures from saved runs/ manifests and verify README."""
     from finrl.report.generate import generate_report
 
-    res = generate_report(update_readme=True)
+    res = generate_report(update_readme=not verify_only)
     typer.echo(
         f"Generated {len(res['figures'])} figures | summary={res['summary_md']} "
         f"| readme_verified={res['readme_verified']}"
