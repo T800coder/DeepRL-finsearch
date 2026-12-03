@@ -94,11 +94,35 @@ def baselines() -> None:
     typer.echo(f"written to {res['written_to']}")
 
 
+@app.command("eval-agents")
+def eval_agents() -> None:
+    """Run Phase 4 walk-forward Double DQN / DQN / SB3 evaluation and freeze runs/p4/."""
+    from finrl.eval.walkforward import run_phase4_evaluation
+
+    res = run_phase4_evaluation()
+    m = res["manifest"]
+    dd = res["double_dqn"]
+    ss = dd["seed_spread"]
+    rt_pct = dd["random_timing_null"]["agent_percentile"]
+    typer.echo(
+        f"Fold-1 frozen params: {m['fold1_frozen_hyperparams']} | "
+        f"Double DQN (10 seeds): ann={ss['ann_return_mean'] * 100:.2f}% "
+        f"(excess vs EM={ss['excess_vs_exposure_matched_mean'] * 100:+.2f}%, "
+        f"random_timing_pct={rt_pct:.1f}%) | total_configs={m['p3_plus_p4_total_configs']}"
+    )
+    typer.echo(f"written to {res['written_to']}")
+
+
 @app.command()
 def report() -> None:
-    """Rebuild tables and figures from saved runs/ manifests (implemented in P4)."""
-    typer.echo("Report builder is scheduled for Phase 4 after P2-P4 runs exist.")
-    raise typer.Exit(code=1)
+    """Rebuild tables and figures from saved runs/ manifests and verify README."""
+    from finrl.report.generate import generate_report
+
+    res = generate_report(update_readme=True)
+    typer.echo(
+        f"Generated {len(res['figures'])} figures | summary={res['summary_md']} "
+        f"| readme_verified={res['readme_verified']}"
+    )
 
 
 if __name__ == "__main__":
