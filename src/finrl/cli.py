@@ -62,6 +62,23 @@ def check_d15(path: str) -> None:
         raise typer.Exit(code=1)
 
 
+@app.command("fetch-data")
+def fetch_data() -> None:
+    """Fetch Yahoo + NSE Bhavcopy + 91-day T-bill data, reconcile, and save audit manifest."""
+    from finrl.data.fetch import fetch_and_reconcile_all
+
+    audit = fetch_and_reconcile_all()
+    rec = audit["reconciliation"]
+    typer.echo(
+        f"Reconciled {rec['dates_compared']} dates: "
+        f"repaired={rec['repaired_rows_count']}, "
+        f"mismatches_before={rec['mismatches_before_repair_count']}, "
+        f"mismatches_after={rec['mismatches_after_repair_count']}, "
+        f"clean_ohlc={audit['checks_after_repair']['clean_ohlc']}"
+    )
+    typer.echo(f"written to {audit['written_to']}")
+
+
 @app.command()
 def report() -> None:
     """Rebuild tables and figures from saved runs/ manifests (implemented in P4)."""
