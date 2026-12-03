@@ -273,6 +273,96 @@ def _plot_tree_importance(tree_imp: dict[str, Any], out_path: Path) -> None:
     plt.close(fig)
 
 
+def _plot_cost_sensitivity(p5: dict[str, Any], out_path: Path) -> None:
+    cs = p5["cost_sensitivity"]
+    costs = [0, 5, 10, 20]
+    keys = ["0bps", "5bps", "10bps", "20bps"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.6))
+    dd_ann = [
+        cs["double_dqn_by_cost_bps"][k]["seed_spread"]["ann_return_mean"] * 100.0 for k in keys
+    ]
+    dd_ex = [
+        cs["double_dqn_by_cost_bps"][k]["bootstrap_20d_on_seed_mean_curve"]["excess_ann_return"][
+            "point"
+        ]
+        * 100.0
+        for k in keys
+    ]
+
+    axes[0].plot(costs, dd_ann, "o-", lw=2.3, color="#1b9e77", label="Double DQN (10-seed mean)")
+    axes[1].plot(costs, dd_ex, "o-", lw=2.3, color="#1b9e77", label="Double DQN (10-seed mean)")
+
+    baseline_styles = (
+        ("buy_and_hold", "Buy & Hold", "#555555", "--"),
+        ("momentum_12m", "12m Momentum", "#386cb0", "-."),
+        ("sma_200", "200d SMA", "#2c7fb8", ":"),
+        ("gradient_boosted_tree", "Tree Baseline", "#d95f02", "-."),
+        ("logistic_regression", "Logistic Reg.", "#7570b3", ":"),
+    )
+    bc = cs["baselines_by_cost_bps"]
+    for bkey, blabel, color, ls in baseline_styles:
+        vals = [bc[k][bkey]["ann_return"] * 100.0 for k in keys]
+        ex_vals = [bc[k][bkey]["excess_vs_exposure_matched"] * 100.0 for k in keys]
+        axes[0].plot(costs, vals, marker="s", ms=4, ls=ls, color=color, lw=1.4, label=blabel)
+        if bkey != "buy_and_hold":
+            axes[1].plot(
+                costs, ex_vals, marker="s", ms=4, ls=ls, color=color, lw=1.4, label=blabel
+            )
+
+    axes[0].set_title("Annualised Return vs Transaction Cost")
+    axes[0].set_xlabel("One-way transaction cost (bps)")
+    axes[0].set_ylabel("Annualised return (%)")
+    axes[0].set_xticks(costs)
+    axes[0].grid(alpha=0.25)
+    axes[0].legend(fontsize=8)
+
+    axes[1].axhline(0.0, color="black", lw=0.9, ls="--")
+    axes[1].set_title("Excess Return over Exposure-Matched Counterfactual")
+    axes[1].set_xlabel("One-way transaction cost (bps)")
+    axes[1].set_ylabel("Excess annualised return (%)")
+    axes[1].set_xticks(costs)
+    axes[1].grid(alpha=0.25)
+    axes[1].legend(fontsize=8)
+
+    fig.suptitle("Phase 5 Ablation 3 — Transaction Cost Sensitivity (2017–2025, 2,223 OOS Days)")
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
+def _plot_ablations_comparison(p5: dict[str, Any], out_path: Path) -> None:
+    rows = p5["ablations_table"]
+    labels = [r["variant"] for r in rows][::-1]
+    pts = np.array([r["boot_excess_point"] * 100.0 for r in rows][::-1])
+    lows = pts - np.array([r["boot_excess_ci_low"] * 100.0 for r in rows][::-1])
+    highs = np.array([r["boot_excess_ci_high"] * 100.0 for r in rows][::-1]) - pts
+    gaps = np.array([r["train_minus_test_gap"] * 100.0 for r in rows][::-1])
+
+    y = np.arange(len(labels))
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.8), sharey=True)
+
+    colors = ["#1b9e77" if p > 0 else "#d95f02" for p in pts]
+    axes[0].barh(y, pts, xerr=np.vstack([lows, highs]), color=colors, capsize=3, alpha=0.85)
+    axes[0].axvline(0.0, color="black", lw=1.0, ls="--")
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels(labels, fontsize=8.5)
+    axes[0].set_xlabel("Bootstrap excess return vs Exposure-Matched (%) [95% CI]")
+    axes[0].set_title("Excess Return Over Exposure-Matched")
+    axes[0].grid(axis="x", alpha=0.25)
+
+    axes[1].barh(y, gaps, color="#7570b3", alpha=0.85)
+    axes[1].axvline(0.0, color="black", lw=1.0, ls="--")
+    axes[1].set_xlabel("Mean Train − Test Annualised Return Gap (%)")
+    axes[1].set_title("In-Sample Overfitting Gap (Lower / Near 0 = Less Overfit)")
+    axes[1].grid(axis="x", alpha=0.25)
+
+    fig.suptitle("Phase 5 Structured Ablations (9 Expanding Folds × 10 Seeds)")
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
 def build_generated_results_markdown(
     p1: dict[str, Any],
     p2: dict[str, Any],
@@ -280,6 +370,7 @@ def build_generated_results_markdown(
     p3_leak: dict[str, Any],
     p3_imp: dict[str, Any],
     p4: dict[str, Any],
+    p5: dict[str, Any] | None = None,
 ) -> str:
     """Render deterministic Markdown summary block purely from saved JSON run artifacts."""
     ddqn_sp = p4["double_dqn"]["seed_spread"]
@@ -310,12 +401,22 @@ def build_generated_results_markdown(
     lines.append(
         f"- **Leakage Audit (P3):** All 5 leakage checks passed (`{p3_leak['all_passed']}`)."
     )
-    lines.append(
-        f"- **Configurations Tried (Principle 7):** "
-        f"`{p4['manifest']['p3_plus_p4_total_configs']}` total fold-level configurations logged "
-        f"(`{p3_sum['manifest']['total_configs_tried']}` in P3 baselines + "
-        f"`{p4['manifest']['p4_total_configs']}` in P4 RL)."
-    )
+    if p5 is not None:
+        m5 = p5["manifest"]
+        lines.append(
+            f"- **Configurations Tried (Principle 7):** "
+            f"`{m5['p3_plus_p4_plus_p5_total_configs']}` total fold-level configurations logged "
+            f"(`{p3_sum['manifest']['total_configs_tried']}` in P3 baselines + "
+            f"`{p4['manifest']['p4_total_configs']}` in P4 RL + "
+            f"`{m5['p5_total_configs']}` in P5 ablations)."
+        )
+    else:
+        lines.append(
+            f"- **Configurations Tried (Principle 7):** "
+            f"`{p4['manifest']['p3_plus_p4_total_configs']}` total fold-level configurations "
+            f"logged (`{p3_sum['manifest']['total_configs_tried']}` in P3 baselines + "
+            f"`{p4['manifest']['p4_total_configs']}` in P4 RL)."
+        )
     lines.append("")
     lines.append(
         f"### Headline Walk-Forward Table (Test Years `2017–2025`, "
@@ -453,6 +554,97 @@ def build_generated_results_markdown(
         f"{_fmt_pct(dd_app['max_drawdown_mean'])} | "
         f"{_fmt_pct_unsigned(dd_app['avg_exposure_mean'], 1)} | {dd_app['n_trades_mean']:.1f} |"
     )
+
+    if p5 is not None:
+        lines.append("")
+        lines.append(
+            "### Phase 5 Structured Ablations & Stage 2 Pooled 10-Stock Training (9 Folds)"
+        )
+        lines.append("")
+        lines.append(
+            "| Variant | Cost | Ann. Return (Mean ± Std) | Boot Excess vs EM `[95% CI]` | "
+            "Max DD | Exp | RT %ile | Train−Test Gap |"
+        )
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
+        for r in p5["ablations_table"]:
+            rt_v = r.get("random_timing_pct")
+            rt_s = f"{rt_v:.1f}%" if rt_v is not None else "—"
+            ci_str = (
+                f"{_fmt_pct(r['boot_excess_point'])} "
+                f"[{_fmt_pct(r['boot_excess_ci_low'])}, {_fmt_pct(r['boot_excess_ci_high'])}]"
+            )
+            lines.append(
+                f"| {r['variant']} | {int(r['cost_bps'])} bps | "
+                f"{_fmt_pct(r['ann_return_mean'])} ± {_fmt_pct_unsigned(r['ann_return_std'])} | "
+                f"{ci_str} | {_fmt_pct(r['max_drawdown_mean'])} | "
+                f"{_fmt_pct_unsigned(r['avg_exposure_mean'], 1)} | {rt_s} | "
+                f"{_fmt_pct(r['train_minus_test_gap'])} |"
+            )
+
+        s2_panel = p5["stage2_pooled"]["panel_10stocks_equal_weight"]
+        audit = p5["cost_sensitivity"]["same_close_fill_audit"]["strategies"]
+        lines.append("")
+        lines.append(
+            f"- **Stage 2 Equal-Weight 10-Stock Panel (`10 bps`, survivor-selected universe):** "
+            f"Pooled Double DQN `{_fmt_pct(s2_panel['pooled_ddqn_equal_weight_yr_ann'])}`/yr vs "
+            f"Buy & Hold `{_fmt_pct(s2_panel['buy_and_hold_equal_weight_yr_ann'])}`/yr and "
+            f"Exposure-Matched `{_fmt_pct(s2_panel['exposure_matched_equal_weight_yr_ann'])}`/yr "
+            f"(excess `{_fmt_pct(s2_panel['excess_vs_em_equal_weight_yr_ann'])}`/yr)."
+        )
+        lines.append(
+            f"- **Defect 6 Audit (Same-Close Fill Look-Ahead Inflation at `10 bps`):** "
+            f"`200d SMA` `{_fmt_pct(audit['sma_200']['same_close_inflation_ann'])}`/yr, "
+            f"`Tree` `{_fmt_pct(audit['gradient_boosted_tree']['same_close_inflation_ann'])}`/yr, "
+            "`Logistic` "
+            f"`{_fmt_pct(audit['logistic_regression']['same_close_inflation_ann'])}`/yr, "
+            f"`ret_1d > 0` "
+            f"`{_fmt_pct(audit['ret_1d_positive_signal']['same_close_inflation_ann'])}`/yr."
+        )
+
+    return "\n".join(lines)
+
+
+def build_results_page_markdown(md_block: str, include_p5: bool) -> str:
+    """Build dedicated `docs/results.md` combining generated tables and embedded figure links."""
+    lines = [
+        "# FinSearch Deep RL Trading v2 — Verified Results & Figures",
+        "",
+        "Every table and chart below is generated deterministically from saved JSON/CSV",
+        "manifests under [`runs/`](../runs/) via `make report` (Principle 9) and checked in CI",
+        "via `finrl report --verify-only`.",
+        "",
+        md_block.strip(),
+        "",
+        "## Figures",
+        "",
+        "### Phase 1 — Known-Benchmark Verification (`CartPole-v1`, 5 Seeds)",
+        "",
+        "![CartPole-v1 5-Seed Learning Curves](../runs/p1/cartpole_curves.png)",
+        "",
+        "### Phase 4 — Walk-Forward Equity Curves, Per-Year Breakdown & Diagnostics",
+        "",
+        "![Stitched Out-of-Sample Equity Curves](../runs/p4/figures/equity_curves.png)",
+        "",
+        "![Per-Year Annualised Returns](../runs/p4/figures/per_year_returns.png)",
+        "",
+        "![Overfitting Diagnostic](../runs/p4/figures/overfitting_diagnostic.png)",
+        "",
+        "![Random-Timing Null Distribution](../runs/p4/figures/random_timing_null.png)",
+        "",
+        "![Tree Feature Importance](../runs/p4/figures/tree_feature_importance.png)",
+    ]
+    if include_p5:
+        lines.extend(
+            [
+                "",
+                "### Phase 5 — Cost Sensitivity & 5 Structured Ablations",
+                "",
+                "![Phase 5 Ablations Comparison](../runs/p5/figures/ablations_comparison.png)",
+                "",
+                "![Transaction Cost Sensitivity](../runs/p5/figures/cost_sensitivity.png)",
+            ]
+        )
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -502,6 +694,11 @@ def generate_report(
     p4_yearly = pd.read_csv(_require_file(runs / "p4" / "per_year_agent.csv"))
     overfit_df = pd.read_csv(_require_file(runs / "p4" / "overfitting_diagnostic.csv"))
 
+    p5_path = runs / "p5" / "ablations_summary.json"
+    p5: dict[str, Any] | None = (
+        json.loads(p5_path.read_text("utf-8")) if p5_path.is_file() else None
+    )
+
     fig_dir = runs / "p4" / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
     figs = [
@@ -517,9 +714,29 @@ def generate_report(
     _plot_random_timing_null(p4, figs[3])
     _plot_tree_importance(p3_imp, figs[4])
 
-    md_block = build_generated_results_markdown(p1, p2, p3_sum, p3_leak, p3_imp, p4)
+    if p5 is not None:
+        p5_fig_dir = runs / "p5" / "figures"
+        p5_fig_dir.mkdir(parents=True, exist_ok=True)
+        cost_fig = p5_fig_dir / "cost_sensitivity.png"
+        abl_fig = p5_fig_dir / "ablations_comparison.png"
+        _plot_cost_sensitivity(p5, cost_fig)
+        _plot_ablations_comparison(p5, abl_fig)
+        figs.extend([cost_fig, abl_fig])
+
+    md_block = build_generated_results_markdown(p1, p2, p3_sum, p3_leak, p3_imp, p4, p5=p5)
     summary_md_path = runs / "p4" / "results_summary.md"
-    summary_md_path.write_text(md_block + "\n", encoding="utf-8")
+    if update_readme or not summary_md_path.is_file():
+        summary_md_path.write_text(md_block + "\n", encoding="utf-8")
+
+    results_page_md = build_results_page_markdown(md_block, include_p5=p5 is not None)
+    results_page_path = paths.root / "docs" / "results.md"
+    if update_readme and (paths.root / "docs").is_dir():
+        results_page_path.write_text(results_page_md, encoding="utf-8")
+    elif (
+        results_page_path.is_file()
+        and results_page_path.read_text(encoding="utf-8").strip() != results_page_md.strip()
+    ):
+        raise ValueError("docs/results.md does not match saved runs/ artifacts.")
 
     readme_path = paths.root / "README.md"
     if update_readme and readme_path.is_file():
@@ -529,6 +746,7 @@ def generate_report(
 
     return {
         "summary_md": str(summary_md_path),
+        "results_page": str(results_page_path),
         "figures": [str(f) for f in figs],
         "readme_verified": readme_path.is_file(),
     }

@@ -27,3 +27,7 @@ jobs:
         run: mypy src
       - name: Run fast offline test suite
         run: pytest -m "not live and not slow"
+      - name: Verify README and results page match saved runs
+        env:
+          MPLCONFIGDIR: /tmp/mpl
+        run: finrl report --verify-only

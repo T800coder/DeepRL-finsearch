@@ -3,7 +3,7 @@
 - **CartPole-v1 Verification (P1):** From-scratch NumPy Double DQN solved **5/5** seeds (`mean=499.2`, `range=[495.8, 500.0]`); SB3 DQN cross-check solved `4/5` (`mean=479.9`).
 - **Data Reconciliation (P2):** `NIFTYBEES.NS` reconciled against NSE Bhavcopy (580 exchange dates compared; 198 Yahoo anomalies repaired including `2019-12-19`/`2019-12-20` 10:1 split bug; `0` post-repair mismatches).
 - **Leakage Audit (P3):** All 5 leakage checks passed (`True`).
-- **Configurations Tried (Principle 7):** `570` total fold-level configurations logged (`351` in P3 baselines + `219` in P4 RL).
+- **Configurations Tried (Principle 7):** `1110` total fold-level configurations logged (`351` in P3 baselines + `219` in P4 RL + `540` in P5 ablations).
 
 ### Headline Walk-Forward Table (Test Years `2017–2025`, `2223` OOS Days, `10 bps` Cost)
 
@@ -40,3 +40,19 @@
 | ARIMA(2,0,2) (fixed timing) | -0.16% | -2.54% | 46.7% | 17 |
 | Exposure-Matched (to DDQN) | +0.44% | -1.30% | 46.7% | 1 |
 | Double DQN (5-seed mean) | +0.17% | -2.16% | 46.7% | 6.4 |
+
+### Phase 5 Structured Ablations & Stage 2 Pooled 10-Stock Training (9 Folds)
+
+| Variant | Cost | Ann. Return (Mean ± Std) | Boot Excess vs EM `[95% CI]` | Max DD | Exp | RT %ile | Train−Test Gap |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Double DQN (Base: Random Window, 10 bps) | 10 bps | +5.56% ± 5.11% | -5.07% [-8.90%, -1.51%] | -42.39% | 54.0% | 54.6% | +3.00% |
+| DQN (v1 settings, 10 bps) | 10 bps | +7.13% ± 5.72% | -3.52% [-6.68%, -0.25%] | -44.65% | 54.9% | 56.6% | -1.23% |
+| Double DQN (Fixed Chronological Start) | 10 bps | +6.64% ± 4.90% | -3.97% [-8.13%, +0.13%] | -43.80% | 53.3% | 59.4% | +2.89% |
+| Double DQN (0 bps cost) | 0 bps | +6.56% ± 7.03% | -3.87% [-9.21%, +0.71%] | -48.43% | 52.3% | 25.7% | +7.23% |
+| Double DQN (5 bps cost) | 5 bps | +5.73% ± 9.89% | -4.89% [-9.35%, -0.70%] | -45.38% | 53.0% | 39.1% | +5.09% |
+| Double DQN (20 bps cost) | 20 bps | +2.81% ± 7.59% | -8.01% [-11.49%, -4.43%] | -49.11% | 53.8% | 55.8% | +0.89% |
+| Double DQN (Vol Penalty lambda=5.0) | 10 bps | +4.68% ± 5.96% | -5.92% [-9.73%, -2.25%] | -46.51% | 52.2% | 49.0% | +3.08% |
+| Stage 2 Pooled (10 stocks -> NIFTYBEES) | 10 bps | +6.84% ± 5.26% | -4.12% [-8.58%, +0.67%] | -39.01% | 53.1% | 59.0% | -2.89% |
+
+- **Stage 2 Equal-Weight 10-Stock Panel (`10 bps`, survivor-selected universe):** Pooled Double DQN `+7.41%`/yr vs Buy & Hold `+18.85%`/yr and Exposure-Matched `+12.50%`/yr (excess `-5.09%`/yr).
+- **Defect 6 Audit (Same-Close Fill Look-Ahead Inflation at `10 bps`):** `200d SMA` `+11.81%`/yr, `Tree` `+24.39%`/yr, `Logistic` `+73.95%`/yr, `ret_1d > 0` `+118.50%`/yr.
