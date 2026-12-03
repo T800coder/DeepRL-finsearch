@@ -30,6 +30,39 @@ def probe() -> None:
 
 
 @app.command()
+def cartpole() -> None:
+    """Run Phase 1 CartPole-v1 5-seed NumPy Double DQN benchmark and SB3 cross-check."""
+    from finrl.agents.cartpole_bench import run_cartpole_benchmark
+
+    res = run_cartpole_benchmark()
+    s = res["summary"]
+    typer.echo(
+        f"NumPy Double DQN: {s['numpy_ddqn_solved_seeds']}/{s['numpy_ddqn_total_seeds']} solved "
+        f"(mean={s['numpy_ddqn_mean_across_seeds']:.1f}, "
+        f"range=[{s['numpy_ddqn_min_seed']:.1f}, {s['numpy_ddqn_max_seed']:.1f}])"
+    )
+    typer.echo(
+        f"SB3 DQN cross-check: {s['sb3_dqn_solved_seeds']}/{s['numpy_ddqn_total_seeds']} solved "
+        f"(mean={s['sb3_dqn_mean_across_seeds']:.1f})"
+    )
+    typer.echo(f"saved: {res['written_to']} and {res['plot_path']}")
+
+
+@app.command("check-d15")
+def check_d15(path: str) -> None:
+    """Verify a D15 closed-book hand-rebuild attempt file."""
+    import json
+    from pathlib import Path
+
+    from finrl.nn.d15_verifier import verify_d15_file
+
+    res = verify_d15_file(Path(path))
+    typer.echo(json.dumps(res, indent=2))
+    if not res["passed"]:
+        raise typer.Exit(code=1)
+
+
+@app.command()
 def report() -> None:
     """Rebuild tables and figures from saved runs/ manifests (implemented in P4)."""
     typer.echo("Report builder is scheduled for Phase 4 after P2-P4 runs exist.")
